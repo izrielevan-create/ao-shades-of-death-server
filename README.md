@@ -43,6 +43,33 @@ content **locally**:
    `mapName = "canary"`, and your local MySQL/MariaDB login; import `schema.sql`.
 4. Run `./canary`. Switch back to `data-ao` when the Ao map exists.
 
+## Character creator: where characters are saved
+
+The client's character creator saves into this server's real database. Canary has no
+"create character" packet, so a tiny **local dev service** does it:
+`tools/ao_account_service/ao_account_service.py` (Python 3 + PyMySQL, listens on
+`127.0.0.1:8099` only, refuses anything not from this machine, no player login yet).
+
+```
+cp tools/ao_account_service/local.env.example tools/ao_account_service/local.env   # git-ignored
+# put your local MariaDB login in local.env, then:
+python3 tools/ao_account_service/ao_account_service.py
+```
+
+It makes one dev account, `aodev` (unusable random password hash), and stores each character as:
+
+| Creator field | Where it goes |
+|---|---|
+| Name | `players.name` (unique, case-insensitive check) |
+| Class | `players.vocation`: Sorceress = 1 (sorcerer), Wizard = 2 (druid), Warden = 3 (paladin), Strider = 4 (knight) |
+| Body type | `players.sex` (0 feminine, 1 masculine); placeholder `looktype` 136 / 128 |
+| Outfit colors | `players.lookhead` / `lookbody` / `looklegs` / `lookfeet` = head / main / trim / detail (outfit palette 0-132) |
+| Race, hair, beard, skin | `player_storage` keys `Storage.Ao` in `data-ao/lib/core/storages.lua`: Race 30001000 (1 Human, 2 Elf, 3 Dark Elf), Hair 30001001, Beard 30001002, Skin 30001003 (0-based option index) |
+
+New characters start level 1 in town 1 ("Ao Start"), on the stub temple tile 1005,1005,7.
+This is dev scaffolding: before any public server it needs real account login, rate limits, and
+should move behind the login server.
+
 ## Roadmap
 
 1. Ao map v0 in Remere's Map Editor (`data-ao/world/ao.otbm`) with Ao's own sprite/item set.

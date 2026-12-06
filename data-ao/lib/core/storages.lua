@@ -34,6 +34,15 @@ Storage = {
 
 	DelayLargeSeaShell = 30002,
 	Imbuement = 30004,
+
+	-- Ao character creator (written by tools/ao_account_service). Values are 0-based option
+	-- indexes except Race: 1 Human, 2 Elf, 3 Dark Elf.
+	Ao = {
+		Race = 30001000,
+		Hair = 30001001,
+		Beard = 30001002,
+		Skin = 30001003,
+	},
 }
 
 GlobalStorage = {

@@ -433,3 +433,6 @@ data/items/appearances.dat
 *.dat
 data-otservbr-global/
 data-canary/
+
+# Ao dev account service local secrets
+tools/ao_account_service/local.env
