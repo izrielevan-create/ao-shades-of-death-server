@@ -1,0 +1,2 @@
+-- Ao: Shades of Death datapack script library.
+-- Loaded at startup from data-ao/scripts/lib. Empty on purpose for now.

@@ -10,7 +10,7 @@ This repo is the full source of [Canary](https://github.com/opentibiabr/canary) 
 - **Client:** [ao-shades-of-death-client](https://github.com/izrielevan-create/ao-shades-of-death-client) (OTClient fork with the Ao menus).
 - **Server (this repo):** Canary engine source, Ao datapack stub.
 
-**Status: pre-alpha foundation. Not compiled or run yet in this repo. No world, no content.**
+**Status: pre-alpha foundation. Compiles, tests run, and it boots online on a tiny from-scratch stub world. See [HEALTH.md](HEALTH.md).**
 
 ## What was changed from upstream Canary
 
@@ -23,6 +23,7 @@ This repo is the full source of [Canary](https://github.com/opentibiabr/canary) 
 | Removed `key.pem` and the test RSA key | No private-key files in the repo. The engine falls back to its built-in standard key when `key.pem` is missing. |
 | `config.lua.dist` | `dataPackDirectory = "data-ao"`, `mapName = "ao"`, `mysqlDatabase = "ao"`. |
 | `docker/.env.dist` | Data pack `data-ao`, server name "Ao Shades of Death", location USA. Template defaults only, change them before any real deploy. |
+| `data-ao/world/ao.otbm` + `tools/ao_make_stub_world.py` | 11x11 stub map and a generated 2-item `appearances.dat`, all original, so the empty world boots. |
 | `.gitignore` | Blocks `.env`, `config.lua`, `*.pem`, `*.spr`, `*.dat`, `appearances.dat`, and the upstream datapack folders. |
 
 Still upstream as-is (to be replaced over time): engine source in `src/`, core `data/` scripts and
